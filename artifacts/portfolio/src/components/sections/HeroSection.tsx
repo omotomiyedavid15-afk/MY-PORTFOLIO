@@ -1,97 +1,145 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import SplitType from 'split-type';
+import { useEffect, useRef, useState } from 'react';
 
-export function HeroSection() {
-  const headlineRef = useRef<HTMLHeadingElement>(null);
-  const sectionRef = useRef<HTMLDivElement>(null);
+const TYPEWRITER_TEXT = '/Users/needs/solutions';
+
+function TypewriterText() {
+  const [displayed, setDisplayed] = useState('');
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
-    if (!headlineRef.current) return;
+    let i = 0;
+    const delay = 800;
+    const speed = 55;
 
-    // Split text into characters
-    const text = new SplitType(headlineRef.current, { types: 'chars,words,lines' });
-    
-    // Initial animation sequence
-    const tl = gsap.timeline();
+    const timeout = setTimeout(() => {
+      const interval = setInterval(() => {
+        i++;
+        setDisplayed(TYPEWRITER_TEXT.slice(0, i));
+        if (i >= TYPEWRITER_TEXT.length) {
+          clearInterval(interval);
+          setDone(true);
+        }
+      }, speed);
+      return () => clearInterval(interval);
+    }, delay);
 
-    // Reset chars for animation
-    gsap.set(text.chars, { y: 100, opacity: 0 });
-    gsap.set('.hero-fade-in', { y: 20, opacity: 0 });
-
-    tl.to(text.chars, {
-      y: 0,
-      opacity: 1,
-      duration: 1.2,
-      stagger: 0.02,
-      ease: 'power4.out',
-      delay: 0.2
-    })
-    .to('.hero-fade-in', {
-      y: 0,
-      opacity: 1,
-      duration: 1,
-      stagger: 0.1,
-      ease: 'power3.out'
-    }, "-=0.8");
-
-    return () => {
-      text.revert();
-    };
+    return () => clearTimeout(timeout);
   }, []);
 
   return (
-    <section 
-      id="main" 
-      ref={sectionRef}
-      className="relative min-h-[100dvh] flex flex-col justify-center px-8 pt-32 pb-20 overflow-hidden"
-    >
-      <div className="bg-noise" />
-      
-      <div className="max-w-7xl mx-auto w-full relative z-10 flex-1 flex flex-col justify-center">
-        <div className="hero-fade-in inline-flex items-center gap-3 mb-8 w-fit border border-white/10 rounded-full px-4 py-1.5 bg-white/5 backdrop-blur-sm">
-          <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-          <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">Design Thinking 10.5 - Shkuratov Pro</span>
-        </div>
+    <span className="text-amber-400">
+      {displayed}
+      {!done && <span className="terminal-cursor" />}
+    </span>
+  );
+}
 
-        <h1 
-          ref={headlineRef}
-          className="text-[clamp(3.5rem,8vw,8rem)] leading-[1.1] font-serif italic text-white mb-6 max-w-[15ch]"
-          style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)' }}
-        >
-          Hello, stranger!<br />Ready to explore?
-        </h1>
+export function HeroSection() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
 
-        <div className="hero-fade-in mt-4 mb-20 flex items-center">
-          <p className="font-mono text-sm md:text-base text-muted-foreground border-l border-white/20 pl-4 py-1">
-            <span className="text-white/30 mr-2">~</span>
-            <span className="typing-animation inline-block border-r-2 border-accent pr-1">/Users/needs/solutions</span>
-          </p>
-        </div>
+  useEffect(() => {
+    const timer = setTimeout(() => setVisible(true), 100);
+    return () => clearTimeout(timer);
+  }, []);
 
-        <div className="hero-fade-in grid grid-cols-1 md:grid-cols-3 gap-6 mt-auto">
-          <div className="p-6 border border-white/5 bg-card/50 backdrop-blur-sm flex flex-col gap-4 group hover:bg-white/5 transition-colors cursor-none" data-cursor-hover data-testid="hero-activity-1">
-            <div className="text-[10px] font-mono text-muted-foreground uppercase">Latest Launch</div>
-            <div className="text-lg text-white/90 font-medium">skr.design</div>
-            <p className="text-sm text-muted-foreground mt-auto">A design system for modern products</p>
+  return (
+    <section id="main" ref={sectionRef} className="px-0" data-testid="section-main">
+
+      {/* Human message */}
+      <div className={`fade-up ${visible ? 'visible' : ''} px-4 py-4 border-b border-border/50`}>
+        <div className="flex items-start gap-3">
+          <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
+            <div className="w-5 h-5 rounded-full bg-sky-600 flex items-center justify-center text-[9px] text-white font-bold">H</div>
           </div>
-          <div className="p-6 border border-white/5 bg-card/50 backdrop-blur-sm flex flex-col gap-4 group hover:bg-white/5 transition-colors cursor-none" data-cursor-hover data-testid="hero-activity-2">
-            <div className="text-[10px] font-mono text-muted-foreground uppercase">New Video</div>
-            <div className="text-lg text-white/90 font-medium">4 Deadly Stages Every Founder Must Survive</div>
-            <p className="text-sm text-muted-foreground mt-auto">YouTube Content</p>
-          </div>
-          <div className="p-6 border border-white/5 bg-card/50 backdrop-blur-sm flex flex-col gap-4 group hover:bg-white/5 transition-colors cursor-none" data-cursor-hover data-testid="hero-activity-3">
-            <div className="text-[10px] font-mono text-muted-foreground uppercase">New Client</div>
-            <div className="text-lg text-white/90 font-medium">Andrew White</div>
-            <p className="text-sm text-muted-foreground mt-auto">Executive Coaching Platform</p>
+          <div className="flex-1 min-w-0">
+            <div className="text-[11px] text-muted-foreground mb-1">Human</div>
+            <p className="text-[13px] text-foreground leading-relaxed">
+              Hello, stranger! Ready to explore? Who are you and what do you do?
+            </p>
           </div>
         </div>
       </div>
 
-      <div className="hero-fade-in absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
-        <span className="text-[10px] font-mono uppercase tracking-widest">Scroll</span>
-        <div className="w-[1px] h-12 bg-gradient-to-b from-white/50 to-transparent" />
+      {/* Claude response */}
+      <div className={`fade-up ${visible ? 'visible' : ''} px-4 py-4 border-b border-border/50 bg-white/[0.015]`} style={{ transitionDelay: '200ms' }}>
+        <div className="flex items-start gap-3">
+          <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
+            <div className="w-5 h-5 rounded-full bg-amber-500 flex items-center justify-center text-[9px] text-black font-bold">A</div>
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="text-[11px] text-muted-foreground mb-1">Claude</div>
+
+            {/* Tool use indicator */}
+            <div className={`fade-up ${visible ? 'visible' : ''} flex items-center gap-2 text-[11px] text-muted-foreground mb-3 border border-amber-500/20 rounded px-3 py-1.5 bg-amber-500/5 w-fit`} style={{ transitionDelay: '350ms' }}>
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse shrink-0" />
+              <span className="text-amber-400/80">bash</span>
+              <span className="text-muted-foreground/50">·</span>
+              <code className="text-muted-foreground">cat README.md</code>
+            </div>
+
+            {/* Response content */}
+            <div className={`fade-up ${visible ? 'visible' : ''} space-y-3 text-[13px] leading-relaxed`} style={{ transitionDelay: '500ms' }}>
+              <p className="text-foreground/90">
+                I'm <span className="text-amber-400 font-medium">Evgeny Shkuratov</span> — Lead Product Designer & Design Thinker. I help ambitious founders and businesses turn complex problems into clear, elegant solutions.
+              </p>
+
+              {/* Code-style path display */}
+              <div className="border border-border/60 rounded bg-black/30 px-4 py-3 font-mono text-[12px] mt-2">
+                <div className="flex items-center gap-2 text-muted-foreground/50 mb-2 text-[10px]">
+                  <span>●</span>
+                  <span>Terminal</span>
+                </div>
+                <div className="text-muted-foreground">
+                  <span className="text-green-400">evgeny@mbp</span>
+                  <span className="text-muted-foreground/50">:</span>
+                  <span className="text-sky-400">~</span>
+                  <span className="text-muted-foreground/50">$ </span>
+                  <TypewriterText />
+                </div>
+              </div>
+
+              {/* Metadata tags */}
+              <div className="flex flex-wrap gap-2 mt-3">
+                {['Design Thinking 10.5', 'Shkuratov Pro', 'Lead Product Designer', 'v5.0.1'].map(tag => (
+                  <span key={tag} className="text-[10px] border border-border/60 px-2 py-0.5 rounded text-muted-foreground bg-white/3 hover:border-amber-500/30 hover:text-amber-400/80 transition-colors">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Recent activity as tool output */}
+      <div className={`fade-up ${visible ? 'visible' : ''} px-4 py-3 border-b border-border/50`} style={{ transitionDelay: '700ms' }}>
+        <div className="flex items-start gap-3">
+          <div className="w-5 shrink-0" />
+          <div className="flex-1 min-w-0">
+            <div className="border border-border/60 rounded bg-black/20 overflow-hidden text-[12px] font-mono">
+              <div className="px-3 py-1.5 border-b border-border/40 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                <span className="text-muted-foreground/70 text-[10px]">Recent Activity</span>
+              </div>
+              <div className="divide-y divide-border/30">
+                {[
+                  { label: 'Launched', value: 'skr.design', tag: 'product', color: 'text-sky-400' },
+                  { label: 'New video', value: '4 Deadly Stages Every Founder Must Survive', tag: 'content', color: 'text-purple-400' },
+                  { label: 'New client', value: 'Andrew White', tag: 'client', color: 'text-green-400' },
+                ].map((item, i) => (
+                  <div key={i} className="px-3 py-2 flex items-center gap-3 hover:bg-white/3 transition-colors" data-testid={`activity-item-${i}`}>
+                    <span className="text-muted-foreground/50 text-[10px] w-16 shrink-0">{item.label}</span>
+                    <span className={`${item.color} text-[11px] flex-1 truncate`}>{item.value}</span>
+                    <span className="text-[9px] border border-border/40 px-1.5 py-0.5 rounded text-muted-foreground/50 shrink-0">{item.tag}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </section>
   );
 }
