@@ -14,16 +14,10 @@ function SystemLog() {
   const [lines, setLines] = useState<typeof SYSTEM_LOGS>([]);
 
   useEffect(() => {
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i < SYSTEM_LOGS.length) {
-        setLines(prev => [...prev, SYSTEM_LOGS[i]]);
-        i++;
-      } else {
-        clearInterval(interval);
-      }
-    }, 380);
-    return () => clearInterval(interval);
+    const timers = SYSTEM_LOGS.map((log, i) =>
+      setTimeout(() => setLines(prev => [...prev, log]), 300 + i * 400)
+    );
+    return () => timers.forEach(clearTimeout);
   }, []);
 
   return (
