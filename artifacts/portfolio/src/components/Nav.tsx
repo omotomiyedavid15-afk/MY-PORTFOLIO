@@ -1,125 +1,112 @@
 import { useState } from 'react';
 
-const SECTIONS = [
-  { id: 'main', label: 'README.md', icon: '📄' },
-  { id: 'works', label: 'works/', icon: '📁' },
-  { id: 'my_products', label: 'products/', icon: '📁' },
-  { id: 'info_contact', label: 'contact.md', icon: '📄' },
+const NAV_ITEMS = [
+  { id: 'main', label: 'Main', comment: '// Current directory', active: true },
+  { id: 'works', label: 'Works', comment: '' },
+  { id: 'about', label: 'About', comment: '' },
+  { id: 'info_contact', label: 'Contact', comment: '' },
 ];
 
-interface SidebarProps {
+const COMMANDS = [
+  { slash: '/works', desc: 'View projects', shortcut: '↑ 1', id: 'works' },
+  { slash: '/about', desc: 'Background info', shortcut: '↑ 2', id: 'about' },
+  { slash: '/contact', desc: 'Get in touch', shortcut: '↑ 3', id: 'info_contact' },
+  { slash: '/resume', desc: 'Download PDF', shortcut: '⌘ R', id: null },
+];
+
+interface NavProps {
   activeSection: string;
   onNavigate: (id: string) => void;
-  expanded: boolean;
 }
 
-export function Sidebar({ activeSection, onNavigate, expanded }: SidebarProps) {
+export function Nav({ activeSection, onNavigate }: NavProps) {
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [cmdValue, setCmdValue] = useState('');
+
+  const handleCmdKey = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') { setCmdOpen(false); setCmdValue(''); }
+    if (e.key === 'Enter' && cmdValue) {
+      const match = COMMANDS.find(c => c.slash.startsWith(cmdValue) && c.id);
+      if (match && match.id) { onNavigate(match.id); setCmdOpen(false); setCmdValue(''); }
+    }
+  };
+
   return (
-    <aside
-      className={`fixed left-0 top-[2.25rem] bottom-[1.625rem] z-40 flex flex-col border-r border-border bg-sidebar transition-all duration-200 ${
-        expanded ? 'w-52' : 'w-0 overflow-hidden border-r-0'
-      }`}
-      data-testid="sidebar"
-    >
-      <div className="px-3 py-2 border-b border-border">
-        <span className="text-[10px] text-muted-foreground uppercase tracking-wider">Explorer</span>
-      </div>
-
-      <div className="px-2 py-1 border-b border-border">
-        <span className="text-[11px] text-muted-foreground px-1">PORTFOLIO</span>
-      </div>
-
-      <nav className="flex-1 overflow-y-auto py-1">
-        {SECTIONS.map((section) => (
-          <button
-            key={section.id}
-            onClick={() => onNavigate(section.id)}
-            data-testid={`sidebar-nav-${section.id}`}
-            className={`w-full flex items-center gap-2 px-3 py-1 text-[12px] text-left transition-colors hover:bg-white/5 ${
-              activeSection === section.id
-                ? 'bg-white/8 text-foreground'
-                : 'text-muted-foreground'
-            }`}
-          >
-            <span className="text-muted-foreground text-[10px]">
-              {section.label.endsWith('/') ? '▶' : ' '}
-            </span>
-            <span className={`text-[10px] ${section.label.endsWith('/') ? 'text-amber-400/80' : 'text-sky-400/80'}`}>
-              {section.label.endsWith('/') ? '⬡' : '◻'}
-            </span>
-            <span className={activeSection === section.id ? 'text-foreground' : ''}>
-              {section.label}
-            </span>
-          </button>
-        ))}
-
-        <div className="mt-2 px-3 py-1">
-          <div className="text-[10px] text-muted-foreground/50 mb-1">OUTLINE</div>
-          <div className="pl-2 border-l border-border/50 flex flex-col gap-0.5">
-            <span className="text-[10px] text-muted-foreground/60 hover:text-muted-foreground cursor-pointer py-0.5">
-              # Bio
-            </span>
-            <span className="text-[10px] text-muted-foreground/60 hover:text-muted-foreground cursor-pointer py-0.5">
-              ## Works
-            </span>
-            <span className="text-[10px] text-muted-foreground/60 hover:text-muted-foreground cursor-pointer py-0.5">
-              ## Products
-            </span>
-            <span className="text-[10px] text-muted-foreground/60 hover:text-muted-foreground cursor-pointer py-0.5">
-              ## Contact
-            </span>
-          </div>
-        </div>
+    <div className="w-full">
+      {/* Navigation links */}
+      <nav className="mb-8" data-testid="main-nav">
+        {NAV_ITEMS.map((item) => {
+          const isActive = activeSection === item.id || (item.id === 'main' && activeSection === 'main');
+          return (
+            <button
+              key={item.id}
+              onClick={() => onNavigate(item.id)}
+              data-testid={`nav-${item.id}`}
+              className="flex items-center gap-3 py-2 group w-full text-left"
+            >
+              <span className={`text-[13px] transition-colors ${isActive ? 'text-[#e8643a]' : 'text-[#e8643a]/40 group-hover:text-[#e8643a]/70'}`}>
+                &gt;
+              </span>
+              <span className={`text-[15px] transition-colors ${isActive ? 'text-foreground underline underline-offset-4 decoration-[#e8643a]/50' : 'text-foreground/60 group-hover:text-foreground/90'}`}>
+                / {item.label}
+              </span>
+              {isActive && item.comment && (
+                <span className="text-[12px] text-foreground/30 ml-2">{item.comment}</span>
+              )}
+            </button>
+          );
+        })}
       </nav>
-    </aside>
-  );
-}
 
-interface TitleBarProps {
-  sidebarOpen: boolean;
-  onToggleSidebar: () => void;
-  activeSection: string;
-}
+      {/* Command palette */}
+      <div className="border border-border/60 rounded-sm bg-[#111] overflow-hidden mb-2">
+        <button
+          className="w-full flex items-center gap-2 px-4 py-3 text-left hover:bg-white/[0.03] transition-colors group"
+          onClick={() => setCmdOpen(v => !v)}
+          data-testid="cmd-palette-toggle"
+        >
+          <span className="text-[#e8643a]/60 text-[13px] shrink-0">/</span>
+          {cmdOpen ? (
+            <input
+              autoFocus
+              value={cmdValue}
+              onChange={e => setCmdValue(e.target.value)}
+              onKeyDown={handleCmdKey}
+              placeholder="Type a command or search..."
+              onClick={e => e.stopPropagation()}
+              className="flex-1 bg-transparent text-[13px] text-foreground placeholder:text-muted-foreground/50 outline-none font-mono"
+            />
+          ) : (
+            <span className="flex-1 text-[13px] text-muted-foreground/50">Type a command or search...</span>
+          )}
+          <div className="flex items-center gap-1 shrink-0">
+            <kbd className="text-[10px] border border-border/50 px-1.5 py-0.5 rounded-sm text-muted-foreground/50 bg-white/5">⌘</kbd>
+            <kbd className="text-[10px] border border-border/50 px-1.5 py-0.5 rounded-sm text-muted-foreground/50 bg-white/5">K</kbd>
+          </div>
+        </button>
 
-export function TitleBar({ sidebarOpen, onToggleSidebar, activeSection }: TitleBarProps) {
-  const sectionLabel = SECTIONS.find(s => s.id === activeSection)?.label ?? 'README.md';
-
-  return (
-    <header className="fixed top-0 left-0 right-0 z-50 h-9 bg-[#111] border-b border-border flex items-center select-none">
-      {/* macOS traffic lights */}
-      <div className="flex items-center gap-1.5 px-3 shrink-0">
-        <div className="w-3 h-3 rounded-full bg-[#ff5f57] hover:brightness-90 transition-all" />
-        <div className="w-3 h-3 rounded-full bg-[#febc2e] hover:brightness-90 transition-all" />
-        <div className="w-3 h-3 rounded-full bg-[#28c840] hover:brightness-90 transition-all" />
+        {/* Command list */}
+        <div className="border-t border-border/40">
+          {COMMANDS.filter(c =>
+            !cmdValue || c.slash.includes(cmdValue) || c.desc.toLowerCase().includes(cmdValue.toLowerCase())
+          ).map((cmd) => (
+            <button
+              key={cmd.slash}
+              onClick={() => { if (cmd.id) { onNavigate(cmd.id); setCmdOpen(false); setCmdValue(''); } }}
+              data-testid={`cmd-${cmd.slash.replace('/', '')}`}
+              className="cmd-item w-full flex items-center justify-between px-4 py-2.5 text-left transition-colors cursor-pointer"
+            >
+              <div className="flex items-center gap-3">
+                <span className="cmd-slash text-[#e8643a]/70 text-[13px] font-medium transition-colors">{cmd.slash}</span>
+                <span className="text-[12px] text-muted-foreground/60">{cmd.desc}</span>
+              </div>
+              <kbd className="text-[10px] text-muted-foreground/40 border border-border/30 px-1.5 py-0.5 rounded-sm">
+                {cmd.shortcut}
+              </kbd>
+            </button>
+          ))}
+        </div>
       </div>
-
-      {/* Sidebar toggle */}
-      <button
-        onClick={onToggleSidebar}
-        data-testid="sidebar-toggle"
-        className="px-2 py-1 text-muted-foreground hover:text-foreground transition-colors"
-        title="Toggle Sidebar"
-      >
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="2" width="12" height="10" rx="1" stroke="currentColor" strokeWidth="1"/>
-          <line x1="4" y1="2" x2="4" y2="12" stroke="currentColor" strokeWidth="1"/>
-        </svg>
-      </button>
-
-      {/* Breadcrumb */}
-      <div className="flex-1 flex items-center justify-center gap-1 text-[11px] text-muted-foreground">
-        <span className="text-amber-400/70">~</span>
-        <span className="text-muted-foreground/50">/</span>
-        <span>portfolio</span>
-        <span className="text-muted-foreground/50">/</span>
-        <span className="text-foreground">{sectionLabel}</span>
-      </div>
-
-      {/* Right actions */}
-      <div className="flex items-center gap-3 px-3 text-[10px] text-muted-foreground/50 shrink-0">
-        <span className="hidden sm:inline">⌘K</span>
-        <span className="hidden sm:inline text-amber-400/60">v5.0.1</span>
-      </div>
-    </header>
+    </div>
   );
 }
