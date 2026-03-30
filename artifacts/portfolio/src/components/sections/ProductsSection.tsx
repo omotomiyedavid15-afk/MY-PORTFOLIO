@@ -47,21 +47,25 @@ const PRODUCTS = [
   },
 ];
 
-export function ProductsSection() {
+export function ProductsSection({ autoVisible = false }: { autoVisible?: boolean }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (autoVisible) {
+      const t = setTimeout(() => setVisible(true), 60);
+      return () => clearTimeout(t);
+    }
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) setVisible(true); },
       { threshold: 0.05 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [autoVisible]);
 
   return (
-    <section id="my_products" ref={sectionRef} className="mt-10" data-testid="section-products">
+    <section id="my_products" ref={sectionRef} className="mt-6" data-testid="section-products">
       {/* Section header */}
       <div className={`fade-up ${visible ? 'visible' : ''} flex items-center gap-2 mb-4`}>
         <span className="text-[#e8643a]/70">&gt;</span>

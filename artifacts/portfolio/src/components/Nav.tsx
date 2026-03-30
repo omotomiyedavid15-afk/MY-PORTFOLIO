@@ -1,34 +1,38 @@
 import { useState } from 'react';
+import { useLocation } from 'wouter';
 
 const NAV_ITEMS = [
-  { id: 'main', label: 'Main', comment: '// Current directory', active: true },
-  { id: 'works', label: 'Works', comment: '' },
-  { id: 'about', label: 'About', comment: '' },
-  { id: 'info_contact', label: 'Contact', comment: '' },
+  { path: '/', label: 'Main', comment: '// Current directory' },
+  { path: '/works', label: 'Works', comment: '' },
+  { path: '/about', label: 'About', comment: '' },
+  { path: '/contact', label: 'Contact', comment: '' },
 ];
 
 const COMMANDS = [
-  { slash: '/works', desc: 'View projects', shortcut: '↑ 1', id: 'works' },
-  { slash: '/about', desc: 'Background info', shortcut: '↑ 2', id: 'about' },
-  { slash: '/contact', desc: 'Get in touch', shortcut: '↑ 3', id: 'info_contact' },
-  { slash: '/resume', desc: 'Download PDF', shortcut: '⌘ R', id: null },
+  { slash: '/works', desc: 'View projects', shortcut: '↑ 1', path: '/works' },
+  { slash: '/about', desc: 'Background info', shortcut: '↑ 2', path: '/about' },
+  { slash: '/contact', desc: 'Get in touch', shortcut: '↑ 3', path: '/contact' },
+  { slash: '/resume', desc: 'Download PDF', shortcut: '⌘ R', path: null },
 ];
 
-interface NavProps {
-  activeSection: string;
-  onNavigate: (id: string) => void;
-}
-
-export function Nav({ activeSection, onNavigate }: NavProps) {
+export function Nav() {
+  const [location, navigate] = useLocation();
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdValue, setCmdValue] = useState('');
 
   const handleCmdKey = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') { setCmdOpen(false); setCmdValue(''); }
     if (e.key === 'Enter' && cmdValue) {
-      const match = COMMANDS.find(c => c.slash.startsWith(cmdValue) && c.id);
-      if (match && match.id) { onNavigate(match.id); setCmdOpen(false); setCmdValue(''); }
+      const match = COMMANDS.find(c =>
+        c.slash.startsWith(cmdValue.startsWith('/') ? cmdValue : '/' + cmdValue) && c.path
+      );
+      if (match?.path) { navigate(match.path); setCmdOpen(false); setCmdValue(''); }
     }
+  };
+
+  const isActive = (path: string) => {
+    if (path === '/') return location === '/';
+    return location.startsWith(path);
   };
 
   return (
@@ -36,21 +40,21 @@ export function Nav({ activeSection, onNavigate }: NavProps) {
       {/* Navigation links */}
       <nav className="mb-8" data-testid="main-nav">
         {NAV_ITEMS.map((item) => {
-          const isActive = activeSection === item.id || (item.id === 'main' && activeSection === 'main');
+          const active = isActive(item.path);
           return (
             <button
-              key={item.id}
-              onClick={() => onNavigate(item.id)}
-              data-testid={`nav-${item.id}`}
+              key={item.path}
+              onClick={() => navigate(item.path)}
+              data-testid={`nav-${item.path.replace('/', '') || 'home'}`}
               className="flex items-center gap-3 py-2 group w-full text-left"
             >
-              <span className={`text-[13px] transition-colors ${isActive ? 'text-[#e8643a]' : 'text-[#e8643a]/40 group-hover:text-[#e8643a]/70'}`}>
+              <span className={`text-[13px] transition-colors ${active ? 'text-[#e8643a]' : 'text-[#e8643a]/40 group-hover:text-[#e8643a]/70'}`}>
                 &gt;
               </span>
-              <span className={`text-[15px] transition-colors ${isActive ? 'text-foreground underline underline-offset-4 decoration-[#e8643a]/50' : 'text-foreground/60 group-hover:text-foreground/90'}`}>
+              <span className={`text-[15px] transition-colors ${active ? 'text-foreground underline underline-offset-4 decoration-[#e8643a]/50' : 'text-foreground/60 group-hover:text-foreground/90'}`}>
                 / {item.label}
               </span>
-              {isActive && item.comment && (
+              {active && item.comment && (
                 <span className="text-[12px] text-foreground/30 ml-2">{item.comment}</span>
               )}
             </button>
@@ -92,7 +96,9 @@ export function Nav({ activeSection, onNavigate }: NavProps) {
           ).map((cmd) => (
             <button
               key={cmd.slash}
-              onClick={() => { if (cmd.id) { onNavigate(cmd.id); setCmdOpen(false); setCmdValue(''); } }}
+              onClick={() => {
+                if (cmd.path) { navigate(cmd.path); setCmdOpen(false); setCmdValue(''); }
+              }}
               data-testid={`cmd-${cmd.slash.replace('/', '')}`}
               className="cmd-item w-full flex items-center justify-between px-4 py-2.5 text-left transition-colors cursor-pointer"
             >

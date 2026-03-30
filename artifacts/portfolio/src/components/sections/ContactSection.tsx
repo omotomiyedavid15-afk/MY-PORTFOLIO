@@ -1,26 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function ContactSection() {
+export function ContactSection({ autoVisible = false }: { autoVisible?: boolean }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [inputVal, setInputVal] = useState('');
 
   useEffect(() => {
+    if (autoVisible) {
+      const t = setTimeout(() => setVisible(true), 60);
+      return () => clearTimeout(t);
+    }
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) setVisible(true); },
       { threshold: 0.05 }
     );
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [autoVisible]);
 
   return (
-    <section id="info_contact" ref={sectionRef} className="mt-10 mb-10" data-testid="section-contact">
+    <section id="info_contact" ref={sectionRef} className="mt-6 mb-10" data-testid="section-contact">
       {/* Section header */}
       <div className={`fade-up ${visible ? 'visible' : ''} flex items-center gap-2 mb-4`}>
         <span className="text-[#e8643a]/70">&gt;</span>
-        <span className="text-[14px] text-foreground/60">/ About & Contact</span>
-        <span className="text-[12px] text-muted-foreground/40">// The person behind the products</span>
+        <span className="text-[14px] text-foreground/60">/ Contact</span>
+        <span className="text-[12px] text-muted-foreground/40">// Reach out and say hello</span>
       </div>
 
       <div className={`fade-up ${visible ? 'visible' : ''} border border-border/50 rounded-sm bg-[#0d0d0d] overflow-hidden`} style={{ transitionDelay: '100ms' }}>
