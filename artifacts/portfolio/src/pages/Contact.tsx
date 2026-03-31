@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
+import CommandPalette from '@/components/CommandPalette';
 
 const LINKS = [
   { index: '01', label: 'LINKEDIN', title: 'Professional Profile', href: 'https://linkedin.com/in/evgeny-shkuratov-b34a99174/' },
@@ -7,18 +8,12 @@ const LINKS = [
   { index: '03', label: 'CALENDLY', title: 'Book a Call', href: 'https://cal.com/shkuratov-design/45min' },
 ];
 
-const NAV_ITEMS = [
-  { path: '/', label: 'Main', desc: '«Return to Index»' },
-  { path: '/works', label: 'Works', desc: '«View Case Studies»' },
-  { path: '/about', label: 'About', desc: '«Background Info»' },
-];
 
 export default function Contact() {
   const [, navigate] = useLocation();
   const [visible, setVisible] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
-  const [cmdInput, setCmdInput] = useState('');
   const [initDone, setInitDone] = useState(false);
 
   useEffect(() => {
@@ -37,15 +32,6 @@ export default function Contact() {
     if (form.name && form.email && form.message) setSubmitted(true);
   };
 
-  const handleNavCmd = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && cmdInput.trim()) {
-      const match = NAV_ITEMS.find(n =>
-        n.label.toLowerCase().startsWith(cmdInput.replace('/', '').toLowerCase()) ||
-        n.path === (cmdInput.startsWith('/') ? cmdInput : '/' + cmdInput)
-      );
-      if (match) navigate(match.path);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-background text-foreground font-mono">
@@ -221,55 +207,9 @@ export default function Contact() {
           ))}
         </div>
 
-        {/* ── Bottom nav terminal ─────────────────── */}
+        {/* ── Command palette ─────────────────────── */}
         <div className={`fade-up ${visible ? 'visible' : ''} mb-10`} style={{ transitionDelay: '500ms' }}>
-          <div className="border border-border/60 rounded-sm bg-[#0d0d0d] overflow-hidden">
-            <div className="flex items-center border-b border-border/40 px-4 py-2 bg-[#111]">
-              <div className="flex items-center gap-1.5 mr-auto">
-                <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-                <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
-                <div className="w-3 h-3 rounded-full bg-[#28c840]" />
-              </div>
-              <span className="text-[11px] text-muted-foreground/40 mx-auto">terminal — bash</span>
-              <div className="ml-auto w-16" />
-            </div>
-
-            <div className="p-5 text-[12px]">
-              <div className="mb-4">
-                <span className="text-green-400">visitor@portfolio</span>
-                <span className="text-muted-foreground/50"> ~ $ </span>
-                <span className="text-foreground/70">cd ../</span>
-              </div>
-
-              <div className="space-y-2 mb-4">
-                {NAV_ITEMS.map(item => (
-                  <button
-                    key={item.path}
-                    onClick={() => navigate(item.path)}
-                    className="flex items-center gap-4 w-full text-left hover:text-[#e8643a] transition-colors group"
-                  >
-                    <span className="text-foreground/50 group-hover:text-[#e8643a] transition-colors">/ {item.label}</span>
-                    <span className="text-muted-foreground/30">→</span>
-                    <span className="text-muted-foreground/40 group-hover:text-muted-foreground/60 transition-colors">{item.desc}</span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-1 text-[12px]">
-                <span className="text-[#e8643a]">&gt;</span>
-                <span className="text-foreground/60 ml-1">/</span>
-                <input
-                  type="text"
-                  value={cmdInput}
-                  onChange={e => setCmdInput(e.target.value)}
-                  onKeyDown={handleNavCmd}
-                  className="flex-1 bg-transparent text-[12px] text-foreground outline-none pl-1 placeholder:text-muted-foreground/30"
-                  placeholder=""
-                />
-                <span className="cursor-blink text-[#e8643a]">_</span>
-              </div>
-            </div>
-          </div>
+          <CommandPalette />
         </div>
 
       </div>
