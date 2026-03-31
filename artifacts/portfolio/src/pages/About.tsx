@@ -30,7 +30,7 @@ const WORK_HISTORY = [
   {
     period: '2021 — PRESENT',
     role: 'Product Designer',
-    company: 'Shkuratov Studio',
+    company: 'Gradr Ai',
     desc: 'Building design systems and helping founders ship better products. Created skr.design and Shkuratov Pro as scalable design education platforms.',
     tags: ['Strategy', 'DS Ops', 'Education'],
     color: 'text-[#e8643a]',
