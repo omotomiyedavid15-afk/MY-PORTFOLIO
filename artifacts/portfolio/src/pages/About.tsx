@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
+import { Nav } from '@/components/Nav';
 
 const SKILLS = {
   'design/': [
@@ -288,23 +289,9 @@ export default function About() {
           </div>
         </div>
 
-        {/* Bottom terminal nav bar */}
-        <div className={`fade-up ${visible ? 'visible' : ''} border border-border/60 rounded-sm bg-[#0d0d0d] overflow-hidden`} style={{ transitionDelay: '900ms' }}>
-          <div className="flex items-center border-b border-border/40 px-4 py-2 bg-[#111]">
-            <div className="flex items-center gap-1.5 mr-auto">
-              <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-              <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
-              <div className="w-3 h-3 rounded-full bg-[#28c840]" />
-            </div>
-            <span className="text-[11px] text-muted-foreground/40 mx-auto">terminal — navigation</span>
-            <div className="ml-auto w-12" />
-          </div>
-          <div className="px-5 py-4 flex flex-wrap gap-4 text-[12px]">
-            <button onClick={() => navigate('/')} className="text-muted-foreground/50 hover:text-[#e8643a] transition-colors">cd ~/</button>
-            <button onClick={() => navigate('/works')} className="text-muted-foreground/50 hover:text-[#e8643a] transition-colors">cd ~/works</button>
-            <button onClick={() => navigate('/contact')} className="text-muted-foreground/50 hover:text-[#e8643a] transition-colors">cd ~/contact</button>
-            <button onClick={() => navigate('/products')} className="text-muted-foreground/50 hover:text-[#e8643a] transition-colors">cd ~/products</button>
-          </div>
+        {/* Command palette nav — same as home page */}
+        <div className={`fade-up ${visible ? 'visible' : ''}`} style={{ transitionDelay: '900ms' }}>
+          <Nav />
         </div>
 
       </div>
