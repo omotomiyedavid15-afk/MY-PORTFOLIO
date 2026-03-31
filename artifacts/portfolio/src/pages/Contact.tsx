@@ -69,9 +69,7 @@ export default function Contact() {
                 <span className="text-[#e8643a]/70 mt-0.5 shrink-0">*</span>
                 <span>
                   <span className="text-foreground/70">Direct Access:</span> You can also reach me directly at{' '}
-                  <a href="mailto:shkuratovdesigner@gmail.com" className="text-[#e8643a] hover:underline">
-                    shkuratovdesigner@gmail.com
-                  </a>
+                  <a href="mailto:shkuratovdesigner@gmail.com" className="text-[#e8643a] hover:underline">Omotomiyedavid15@gmail.com</a>
                   {' '}if you prefer standard mail protocols.
                 </span>
               </div>
