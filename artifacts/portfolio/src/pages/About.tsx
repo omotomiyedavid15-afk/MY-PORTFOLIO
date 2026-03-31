@@ -125,9 +125,7 @@ export default function About() {
             <div className="flex flex-col md:flex-row gap-6">
               {/* Left: bio text */}
               <div className="flex-1 space-y-3 text-[13px] text-foreground/65 leading-relaxed">
-                <p>
-                  I'm a Lead Product Designer and Design Thinker with over 10 years of experience. I specialise in building scalable design systems and products for founders and growing companies that don't feel like "work."
-                </p>
+                <p>A product designer turned systems thinker. I started in graphic design, grew into UI/UX, and now specialize in building scalable design systems and intuitive digital experiences. I’ve worked on multiple projects across different companies, leading design for products, creating design systems from scratch, and shipping user-centered features that improved usability.</p>
                 <p>
                   My approach is rooted in the belief that utility shouldn't come at the cost of delight. Whether it's a real-time messaging platform or a complex data dashboard, I focus on the human on the other side of the screen.
                 </p>
