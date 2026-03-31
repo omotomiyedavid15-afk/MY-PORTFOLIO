@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'wouter';
 import { CommandPalette } from '@/components/CommandPalette';
 
@@ -65,7 +65,14 @@ export default function About() {
   const [, navigate] = useLocation();
   const [visible, setVisible] = useState(false);
   const [typedCmd, setTypedCmd] = useState('');
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const FULL_CMD = 'curriculum_vitae --detailed';
+
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) setPhotoUrl(URL.createObjectURL(file));
+  };
 
   useEffect(() => {
     const t = setTimeout(() => setVisible(true), 80);
@@ -122,12 +129,51 @@ export default function About() {
               <span className="text-sky-400">human emotion.</span>
             </h1>
 
-            {/* Two-column body */}
+            {/* Photo upload + two-column body */}
             <div className="flex flex-col md:flex-row gap-6">
-              {/* Left: bio text */}
-              <div className="flex-1 space-y-3 text-[13px] text-foreground/65 leading-relaxed">
+              {/* Left: photo upload + bio text */}
+              <div className="flex-1 space-y-4">
+
+                {/* Image upload area */}
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handlePhotoChange}
+                />
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  className="relative w-full h-48 border border-dashed border-border/50 rounded-sm bg-[#0d0d0d] hover:border-[#e8643a]/60 hover:bg-[#e8643a]/[0.03] transition-all group overflow-hidden"
+                >
+                  {photoUrl ? (
+                    <>
+                      <img src={photoUrl} alt="Profile" className="w-full h-full object-cover" />
+                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span className="text-[11px] text-foreground/80">Click to replace</span>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="flex flex-col items-center justify-center h-full gap-2">
+                      <div className="w-10 h-10 rounded-sm border border-border/40 flex items-center justify-center text-muted-foreground/40 group-hover:border-[#e8643a]/40 group-hover:text-[#e8643a]/60 transition-all">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                          <rect x="3" y="3" width="18" height="18" rx="2"/>
+                          <circle cx="8.5" cy="8.5" r="1.5"/>
+                          <path d="m21 15-5-5L5 21"/>
+                        </svg>
+                      </div>
+                      <span className="text-[11px] text-muted-foreground/40 group-hover:text-[#e8643a]/60 transition-colors">
+                        click to upload photo
+                      </span>
+                      <span className="text-[10px] text-muted-foreground/25">PNG, JPG, WEBP</span>
+                    </div>
+                  )}
+                </button>
+
+                <div className="space-y-3 text-[13px] text-foreground/65 leading-relaxed">
                 <p>A product designer turned systems thinker. I started in graphic design, grew into UI/UX, and now specialize in building scalable design systems and intuitive digital experiences. I’ve worked on multiple projects across different companies, leading design for products, creating design systems from scratch, and shipping user-centered features that improved usability.</p>
-                <p>I believe in creating user-centered digital experiences that are both intuitive and visually engaging. Design is not just about aesthetics, but about solving real user problems and empowering individuals through thoughtful solution</p>
+                  <p>I believe in creating user-centered digital experiences that are both intuitive and visually engaging. Design is not just about aesthetics, but about solving real user problems and empowering individuals through thoughtful solutions.</p>
+                </div>
               </div>
 
               {/* Right: status card */}
