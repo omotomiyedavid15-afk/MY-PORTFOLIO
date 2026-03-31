@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
-import CommandPalette from '@/components/CommandPalette';
+import { CommandPalette } from '@/components/CommandPalette';
 
 const LINKS = [
   { index: '01', label: 'LINKEDIN', title: 'Professional Profile', href: 'https://linkedin.com/in/evgeny-shkuratov-b34a99174/' },
