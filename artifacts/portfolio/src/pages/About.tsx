@@ -172,7 +172,9 @@ export default function About() {
 
                 <div className="space-y-3 text-[13px] text-foreground/65 leading-relaxed">
                 <p>I'm a design engineer who bridges design and code to build intelligent tools that solve real problems. Starting in graphic design, I evolved through UI/UX into systems thinking—now I specialize in creating scalable design systems and shipping production-ready experiences.</p>
-                  <p>I believe in creating user-centered digital experiences that are both intuitive and visually engaging. Design is not just about aesthetics, but about solving real user problems and empowering individuals through thoughtful solutions.</p>
+                  <p>I leverage AI to augment my design process—building custom tools, automating workflows, and developing software that solves problems faster. Whether it's crafting design systems from scratch, prototyping with AI assistance, or engineering interfaces that just work, I believe in user-centered solutions that are both intuitive and impactful.
+
+                  Design isn't just aesthetics. It's problem-solving through code, systems, and thoughtful execution.</p>
                 </div>
               </div>
 
