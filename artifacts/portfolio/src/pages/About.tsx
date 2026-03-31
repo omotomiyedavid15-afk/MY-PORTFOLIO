@@ -171,7 +171,7 @@ export default function About() {
                 </button>
 
                 <div className="space-y-3 text-[13px] text-foreground/65 leading-relaxed">
-                <p>A product designer turned systems thinker. I started in graphic design, grew into UI/UX, and now specialize in building scalable design systems and intuitive digital experiences. I’ve worked on multiple projects across different companies, leading design for products, creating design systems from scratch, and shipping user-centered features that improved usability.</p>
+                <p>I'm a design engineer who bridges design and code to build intelligent tools that solve real problems. Starting in graphic design, I evolved through UI/UX into systems thinking—now I specialize in creating scalable design systems and shipping production-ready experiences.</p>
                   <p>I believe in creating user-centered digital experiences that are both intuitive and visually engaging. Design is not just about aesthetics, but about solving real user problems and empowering individuals through thoughtful solutions.</p>
                 </div>
               </div>
