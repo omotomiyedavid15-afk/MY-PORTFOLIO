@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const PROJECTS = [
-  { id: '01', name: 'skr.design', type: 'Design System · SaaS', year: '2023', status: 'LIVE', statusColor: 'text-green-500' },
+  { id: '01', name: 'helpuse.app', type: 'Design System · SaaS', year: '2023', status: 'LIVE', statusColor: 'text-green-500' },
   { id: '02', name: 'Redesigning AI Apps', type: 'AI · UX Research', year: '2023', status: 'SERIES', statusColor: 'text-[#e8643a]' },
   { id: '03', name: 'Andrew White', type: 'Executive Coaching · Platform', year: '2024', status: 'LIVE', statusColor: 'text-green-500' },
   { id: '04', name: 'Design Thinking 10.5', type: 'Education · Course', year: '2022', status: 'LIVE', statusColor: 'text-green-500' },
