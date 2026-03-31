@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
-import { Nav } from '@/components/Nav';
+import { CommandPalette } from '@/components/CommandPalette';
 
 const SKILLS = {
   'design/': [
@@ -289,9 +289,9 @@ export default function About() {
           </div>
         </div>
 
-        {/* Command palette nav — same as home page */}
-        <div className={`fade-up ${visible ? 'visible' : ''}`} style={{ transitionDelay: '900ms' }}>
-          <Nav />
+        {/* Command palette — type to navigate */}
+        <div className={`fade-up ${visible ? 'visible' : ''} mb-10`} style={{ transitionDelay: '900ms' }}>
+          <CommandPalette />
         </div>
 
       </div>
