@@ -57,7 +57,7 @@ export function HeroSection() {
         {/* Window title tab */}
         <div className="flex items-center -mt-px -mx-px">
           <div className="flex items-center gap-2 border border-[#e8643a] bg-[#111] px-3 py-1 rounded-t-sm -mb-px relative z-10">
-            <span className="text-[11px] font-bold text-foreground tracking-wider uppercase">EVGENY_SHKURATOV</span>
+            <span className="text-[11px] font-bold text-foreground tracking-wider uppercase">Greatness_Omotomiye</span>
             <span className="text-[10px] border border-[#e8643a]/50 text-[#e8643a]/80 px-1.5 py-0.5 rounded-sm">v5.0.1</span>
           </div>
         </div>
