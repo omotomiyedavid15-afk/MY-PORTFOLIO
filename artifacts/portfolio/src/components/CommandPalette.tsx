@@ -59,7 +59,10 @@ export function CommandPalette() {
           <button
             key={cmd.slash}
             onClick={() => {
-              if (cmd.path) { navigate(cmd.path); setCmdOpen(false); setCmdValue(''); }
+              if (cmd.slash === '/resume') {
+                window.open('https://drive.google.com/file/d/1Ky6PVqmni4p50LtTJtEv-IQ2k5j4yzCy/view?usp=drive_link', '_blank');
+                setCmdOpen(false); setCmdValue('');
+              } else if (cmd.path) { navigate(cmd.path); setCmdOpen(false); setCmdValue(''); }
             }}
             data-testid={`cmd-${cmd.slash.replace('/', '')}`}
             className="cmd-item w-full flex items-center justify-between px-4 py-2.5 text-left transition-colors cursor-pointer"

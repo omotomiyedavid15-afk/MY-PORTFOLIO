@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'wouter';
 import { CommandPalette } from '@/components/CommandPalette';
 
+// Sign up at https://formspree.io, create a form, and replace this with your form ID
+const FORMSPREE_FORM_ID = 'mvzvrvap';
+
 const LINKS = [
-  { index: '01', label: 'LINKEDIN', title: 'Professional Profile', href: 'https://linkedin.com/in/evgeny-shkuratov-b34a99174/' },
-  { index: '02', label: 'YOUTUBE', title: 'Design Videos', href: 'https://youtu.be/ijcQL4Dd0QY' },
-  { index: '03', label: 'CALENDLY', title: 'Book a Call', href: 'https://cal.com/shkuratov-design/45min' },
+  { index: '01', label: 'LINKEDIN', title: 'Professional Profile', href: 'https://www.linkedin.com/in/greatness-omotomiye/' },
+  { index: '02', label: 'SUBSTACK', title: 'Case Studies', href: 'https://substack.com/@thatgidi?r=4kv1zz&utm_medium=ios&utm_source=stories&shareImageVariant=blur' },
+  { index: '03', label: 'CAL.COM', title: 'Book a Call', href: 'https://cal.com/greatness-omotomiye-hpsjar' },
 ];
 
 
@@ -14,6 +17,8 @@ export default function Contact() {
   const [visible, setVisible] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [initDone, setInitDone] = useState(false);
 
   useEffect(() => {
@@ -27,9 +32,28 @@ export default function Contact() {
     return () => clearTimeout(t);
   }, [visible]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (form.name && form.email && form.message) setSubmitted(true);
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name: form.name, email: form.email, message: form.message }),
+      });
+      if (res.ok) {
+        setSubmitted(true);
+        setTimeout(() => { setSubmitted(false); setForm({ name: '', email: '', message: '' }); }, 5000);
+      } else {
+        const data = await res.json();
+        setError(data?.errors?.[0]?.message ?? 'Transmission failed. Please try again.');
+      }
+    } catch {
+      setError('Network error. Please check your connection and try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
 
@@ -69,7 +93,7 @@ export default function Contact() {
                 <span className="text-[#e8643a]/70 mt-0.5 shrink-0">*</span>
                 <span>
                   <span className="text-foreground/70">Direct Access:</span> You can also reach me directly at{' '}
-                  <a href="mailto:shkuratovdesigner@gmail.com" className="text-[#e8643a] hover:underline">Omotomiyedavid15@gmail.com</a>
+                  <a href="mailto:omotomiyedavid15@gmail.com" className="text-[#e8643a] hover:underline">omotomiyedavid15@gmail.com</a>
                   {' '}if you prefer standard mail protocols.
                 </span>
               </div>
@@ -112,6 +136,12 @@ export default function Contact() {
                     <span className="text-[#e8643a]">&gt;</span>
                     <span className="cursor-blink text-[#e8643a]">_</span>
                   </div>
+                  <button
+                    onClick={() => { setSubmitted(false); setForm({ name: '', email: '', message: '' }); }}
+                    className="mt-4 border border-[#e8643a]/50 text-[#e8643a]/70 px-4 py-2 text-[11px] font-bold tracking-widest hover:bg-[#e8643a]/10 transition-colors rounded-sm"
+                  >
+                    SEND ANOTHER MESSAGE →
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
@@ -170,10 +200,14 @@ export default function Contact() {
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="border border-[#e8643a] text-[#e8643a] px-5 py-2.5 text-[11px] font-bold tracking-widest hover:bg-[#e8643a]/10 transition-colors rounded-sm flex items-center gap-2"
+                      disabled={loading}
+                      className="border border-[#e8643a] text-[#e8643a] px-5 py-2.5 text-[11px] font-bold tracking-widest hover:bg-[#e8643a]/10 transition-colors rounded-sm flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      EXECUTE --SEND-MESSAGE →
+                      {loading ? 'TRANSMITTING...' : 'EXECUTE --SEND-MESSAGE →'}
                     </button>
+                    {error && (
+                      <p className="mt-2 text-[11px] text-red-400">[ERROR]: {error}</p>
+                    )}
                     <p className="mt-3 text-[10px] text-muted-foreground/35 leading-relaxed">
                       [SYSTEM]: By clicking execute, you agree to send this data via encrypted SMTP to the administrator.
                     </p>

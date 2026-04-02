@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 
 const PROJECTS = [
-  { id: '01', name: 'helpuse.app', type: 'Design System · SaaS', year: '2023', status: 'LIVE', statusColor: 'text-green-500' },
-  { id: '02', name: 'Redesigning AI Apps', type: 'AI · UX Research', year: '2023', status: 'SERIES', statusColor: 'text-[#e8643a]' },
-  { id: '03', name: 'Andrew White', type: 'Executive Coaching · Platform', year: '2024', status: 'LIVE', statusColor: 'text-green-500' },
-  { id: '04', name: 'Design Thinking 10.5', type: 'Education · Course', year: '2022', status: 'LIVE', statusColor: 'text-green-500' },
-  { id: '05', name: 'Shkuratov Pro', type: 'Membership · Creator', year: '2024', status: 'BETA', statusColor: 'text-yellow-500' },
-  { id: '06', name: 'UX for Founders', type: 'Education · Product', year: '2023', status: 'LIVE', statusColor: 'text-green-500' },
+  { id: '01', name: 'helpuse.app', type: 'Mobile App · Security', year: '2025', status: 'LIVE', statusColor: 'text-green-500' },
+  { id: '02', name: 'Pawpet', type: 'Mobile App · E-Commerce', year: '2026', status: 'IN DEV', statusColor: 'text-yellow-500' },
+  { id: '03', name: 'GradrAi', type: 'SaaS · Education', year: '2025', status: 'UPDATING', statusColor: 'text-yellow-500' },
+  { id: '04', name: 'Flowforge', type: 'Design Tool', year: '2024', status: 'IN DEV', statusColor: 'text-yellow-500' },
 ];
 
 export function WorksSection({ autoVisible = false }: { autoVisible?: boolean }) {
@@ -79,7 +77,7 @@ export function WorksSection({ autoVisible = false }: { autoVisible?: boolean })
       <div className={`fade-up ${visible ? 'visible' : ''} mt-2 text-[11px] text-muted-foreground/30 flex items-center gap-2`} style={{ transitionDelay: '600ms' }}>
         <span className="text-[#e8643a]/40">$</span>
         <span>ls -la works/ | grep LIVE</span>
-        <span className="text-green-500/60 ml-2">4 results</span>
+        <span className="text-green-500/60 ml-2">1 result</span>
       </div>
     </section>
   );

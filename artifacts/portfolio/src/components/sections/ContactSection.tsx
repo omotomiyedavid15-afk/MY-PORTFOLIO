@@ -50,9 +50,9 @@ export function ContactSection({ autoVisible = false }: { autoVisible?: boolean 
             <div className="text-[11px] text-muted-foreground/40 mb-3">## Reach out</div>
             <div className="space-y-2">
               {[
-                { label: 'linkedin', value: 'linkedin.com/in/evgeny-shkuratov-b34a99174/', href: 'https://linkedin.com/in/evgeny-shkuratov-b34a99174/', testid: 'contact-linkedin' },
+                { label: 'linkedin', value: 'linkedin.com/in/greatness-omotomiye/', href: 'https://www.linkedin.com/in/greatness-omotomiye/', testid: 'contact-linkedin' },
                 { label: 'email', value: 'shkuratovdesigner@gmail.com', href: 'mailto:shkuratovdesigner@gmail.com', testid: 'contact-email' },
-                { label: 'cal.com', value: 'cal.com/shkuratov-design/45min', href: 'https://cal.com/shkuratov-design/45min', testid: 'contact-cal' },
+                { label: 'cal.com', value: 'cal.com/greatness-omotomiye-hpsjar', href: 'https://cal.com/greatness-omotomiye-hpsjar', testid: 'contact-cal' },
               ].map(c => (
                 <div key={c.label} className="flex items-center gap-3 text-[12px] font-mono">
                   <span className="text-muted-foreground/40 w-14 shrink-0">{c.label}:</span>

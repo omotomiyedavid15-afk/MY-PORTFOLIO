@@ -79,7 +79,7 @@ export function HeroSection() {
               </h1>
 
               <p className="text-[13px] text-muted-foreground/70 mb-5">
-                Design Thinking <span className="text-[#e8643a]/60">•</span> Shkuratov Pro
+                Providing product solutions
               </p>
 
               <div className="flex items-center gap-2 border border-border/50 bg-[#0d0d0d] rounded-sm px-3 py-1.5 w-fit text-[12px] text-muted-foreground/70">

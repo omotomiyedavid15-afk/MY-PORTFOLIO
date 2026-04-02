@@ -22,42 +22,45 @@ const SKILLS = {
     'framer.app',
     'notion.app',
     'linear.app',
-    'arc_browser.app',
+    'cursor.app',
+    'antigravity',
+    'pencil.dev',
+    'paper.design',
   ],
 };
 
 const WORK_HISTORY = [
   {
-    period: '2021 — PRESENT',
+    period: '2023 — 2025',
     role: 'Product Designer',
-    company: 'Gradr Ai',
-    desc: 'Building design systems and helping founders ship better products. Created skr.design and Shkuratov Pro as scalable design education platforms.',
-    tags: ['Strategy', 'DS Ops', 'Education'],
+    company: 'GradrAI',
+    desc: 'Crafted intuitive, engaging interfaces for an edtech platform helping students showcase their skills to employers. Designed end-to-end user flows, visual systems, and interactive prototypes aligned with the product\'s mission and brand.',
+    tags: ['EdTech', 'UI Design', 'Prototyping', 'User Research'],
+    color: 'text-sky-400',
+  },
+  {
+    period: 'JUL 2024 — MAY 2025',
+    role: 'Lead Product Designer',
+    company: 'Mathema Nigeria',
+    desc: 'Led end-to-end UX/UI design for an AI-powered math learning mobile app. Spearheaded a full product overhaul focused on improving learning outcomes through personalization, accessibility, and user engagement.',
+    tags: ['EdTech', 'AI Product', 'Mobile Design', 'Accessibility'],
+    color: 'text-sky-400',
+  },
+  {
+    period: 'FEB 2025 — JUL 2025',
+    role: 'Product Team Lead',
+    company: 'Synoloop Solutions',
+    desc: 'Led the full design lifecycle for a software agency serving diverse global clients. Managed cross-functional teams from discovery through delivery, ensuring user-centric solutions shipped on time across multiple concurrent digital products.',
+    tags: ['Team Leadership', 'Design Ops', 'Client Management', 'Agile'],
+    color: 'text-sky-400',
+  },
+  {
+    period: '2025 — PRESENT',
+    role: 'Freelance Product Designer',
+    company: 'Independent',
+    desc: 'Partnering with startups and agencies to design intuitive, high-impact products across Health, Education, Security, Finance, and Payments. Transforming complex domain problems into clean, functional interfaces that drive engagement and business growth.',
+    tags: ['Fintech', 'Healthtech', 'Design Systems', 'UX Strategy'],
     color: 'text-[#e8643a]',
-  },
-  {
-    period: '2019 — 2021',
-    role: 'Senior Product Designer',
-    company: 'Enterprise SaaS',
-    desc: 'Led product design for a B2B communication platform. Scaled the design system to support large engineering teams.',
-    tags: ['AI Integration', 'B2B', 'SaaS'],
-    color: 'text-sky-400',
-  },
-  {
-    period: '2017 — 2019',
-    role: 'Product Designer',
-    company: 'Creative Agency',
-    desc: 'Designed and shipped over 12 digital products for early-stage startups. Specialized in rapid prototyping and high-fidelity visuals.',
-    tags: ['Agency', 'Startups', 'Webflow'],
-    color: 'text-sky-400',
-  },
-  {
-    period: '2014 — 2017',
-    role: 'UI/UX Designer',
-    company: 'Freelance',
-    desc: 'Foundation in visual design, human-computer interaction, and building products users actually enjoy using.',
-    tags: ['Freelance', 'Visual Design'],
-    color: 'text-sky-400',
   },
 ];
 
@@ -65,8 +68,10 @@ export default function About() {
   const [, navigate] = useLocation();
   const [visible, setVisible] = useState(false);
   const [typedCmd, setTypedCmd] = useState('');
-  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const [dotY, setDotY] = useState<number | null>(null);
+  const [photoUrl, setPhotoUrl] = useState<string | null>('https://drive.google.com/thumbnail?id=19gsfOiyigyQVl_StPO-CGSVGUy6iE5Io&sz=w800');
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
   const FULL_CMD = 'curriculum_vitae --detailed';
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -93,6 +98,12 @@ export default function About() {
     }, 1200);
     return () => clearTimeout(delay);
   }, [visible]);
+
+  const handleTimelineMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = timelineRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setDotY(e.clientY - rect.top);
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground font-mono">
@@ -144,28 +155,25 @@ export default function About() {
                 />
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="relative w-full h-48 border border-dashed border-border/50 rounded-sm bg-[#0d0d0d] hover:border-[#e8643a]/60 hover:bg-[#e8643a]/[0.03] transition-all group overflow-hidden"
+                  className="relative w-28 h-28 border border-dashed border-border/50 rounded-full bg-[#0d0d0d] hover:border-[#e8643a]/60 hover:bg-[#e8643a]/[0.03] transition-all group overflow-hidden"
                 >
                   {photoUrl ? (
                     <>
-                      <img src={photoUrl} alt="Profile" className="w-full h-full object-cover" />
+                      <img src={photoUrl} alt="Profile" className="w-full h-full object-cover" style={{ objectPosition: '50% 20%' }} />
                       <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span className="text-[11px] text-foreground/80">Click to replace</span>
                       </div>
                     </>
                   ) : (
-                    <div className="flex flex-col items-center justify-center h-full gap-2">
-                      <div className="w-10 h-10 rounded-sm border border-border/40 flex items-center justify-center text-muted-foreground/40 group-hover:border-[#e8643a]/40 group-hover:text-[#e8643a]/60 transition-all">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                          <rect x="3" y="3" width="18" height="18" rx="2"/>
-                          <circle cx="8.5" cy="8.5" r="1.5"/>
-                          <path d="m21 15-5-5L5 21"/>
-                        </svg>
-                      </div>
-                      <span className="text-[11px] text-muted-foreground/40 group-hover:text-[#e8643a]/60 transition-colors">
-                        click to upload photo
+                    <div className="flex flex-col items-center justify-center h-full gap-1">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-muted-foreground/40 group-hover:text-[#e8643a]/60 transition-colors">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <path d="m21 15-5-5L5 21"/>
+                      </svg>
+                      <span className="text-[9px] text-muted-foreground/40 group-hover:text-[#e8643a]/60 transition-colors text-center leading-tight px-1">
+                        upload
                       </span>
-                      <span className="text-[10px] text-muted-foreground/25">PNG, JPG, WEBP</span>
                     </div>
                   )}
                 </button>
@@ -179,7 +187,7 @@ export default function About() {
               </div>
 
               {/* Right: status card */}
-              <div className="w-full md:w-60 shrink-0 border border-border/50 rounded-sm bg-[#0d0d0d] overflow-hidden">
+              <div className="w-full md:w-60 shrink-0 border border-border/50 rounded-sm bg-[#0d0d0d] overflow-hidden self-start">
                 <div className="border-b border-border/40 px-4 py-3 flex items-start gap-3">
                   <div className="w-7 h-7 rounded-full border border-[#e8643a]/40 flex items-center justify-center shrink-0 mt-0.5">
                     <span className="text-[#e8643a] text-[11px]">⬡</span>
@@ -266,9 +274,21 @@ export default function About() {
           <div className="text-[11px] font-bold text-[#e8643a] tracking-widest mb-8">WORK_HISTORY / LOGS</div>
 
           {/* Alternating timeline */}
-          <div className="relative">
+          <div
+            ref={timelineRef}
+            className="relative"
+            onMouseMove={handleTimelineMouseMove}
+            onMouseLeave={() => setDotY(null)}
+          >
             {/* Center line */}
             <div className="hidden sm:block absolute left-1/2 top-0 bottom-0 w-px bg-border/40 -translate-x-1/2" />
+            {/* Mouse-following dot */}
+            {dotY !== null && (
+              <div
+                className="hidden sm:block absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#e8643a] border-2 border-[#e8643a] z-20 pointer-events-none transition-none"
+                style={{ top: dotY - 6 }}
+              />
+            )}
 
             <div className="space-y-0">
               {WORK_HISTORY.map((item, i) => {
@@ -291,9 +311,9 @@ export default function About() {
                       )}
                     </div>
 
-                    {/* Center dot */}
+                    {/* Center dot (static marker) */}
                     <div className="hidden sm:flex flex-col items-center shrink-0 z-10">
-                      <div className={`w-3 h-3 rounded-full border-2 mt-1 ${i === 0 ? 'bg-[#e8643a] border-[#e8643a]' : 'bg-background border-border/60'}`} />
+                      <div className="w-2 h-2 rounded-full border border-border/40 bg-background mt-1.5" />
                     </div>
 
                     {/* Right content (odd) */}
