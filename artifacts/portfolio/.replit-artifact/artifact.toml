@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/"
-title = "Evgeny Shkuratov Portfolio"
+title = "Greatness Omotomiye's Portfolio"
 version = "1.0.0"
 id = "artifacts/portfolio"
 router = "path"

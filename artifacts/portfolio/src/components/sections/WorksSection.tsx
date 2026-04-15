@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 
 const PROJECTS = [
-  { id: '01', name: 'helpuse.app', type: 'Mobile App · Security', year: '2025', status: 'LIVE', statusColor: 'text-green-500' },
-  { id: '02', name: 'Pawpet', type: 'Mobile App · E-Commerce', year: '2026', status: 'IN DEV', statusColor: 'text-yellow-500' },
-  { id: '03', name: 'GradrAi', type: 'SaaS · Education', year: '2025', status: 'UPDATING', statusColor: 'text-yellow-500' },
-  { id: '04', name: 'Flowforge', type: 'Design Tool', year: '2024', status: 'IN DEV', statusColor: 'text-yellow-500' },
+  { id: '01', name: 'helpuse.app', type: 'Mobile App · Security', year: '2025', status: 'LIVE', statusColor: 'text-green-500', url: 'https://helpulse.app/' },
+  { id: '02', name: 'GidiGroove', type: 'Hospitality', year: '2026', status: 'LIVE', statusColor: 'text-green-500', url: 'https://www.gidigroove.com/' },
+  { id: '03', name: 'Flowforge', type: 'Design Tool', year: '2024', status: 'LIVE', statusColor: 'text-green-500', url: 'https://floworge-app-tas1.vercel.app' },
+  { id: '04', name: 'GradrAi', type: 'SaaS · Education', year: '2025', status: 'UPDATING', statusColor: 'text-yellow-500', url: null },
+  { id: '05', name: 'Pawpet', type: 'Mobile App · E-Commerce', year: '2026', status: 'IN DEV', statusColor: 'text-yellow-500', url: null },
 ];
 
 export function WorksSection({ autoVisible = false }: { autoVisible?: boolean }) {
@@ -49,12 +50,13 @@ export function WorksSection({ autoVisible = false }: { autoVisible?: boolean })
         {PROJECTS.map((project, i) => (
           <div
             key={project.id}
-            className={`fade-up ${visible ? 'visible' : ''} flex items-center gap-3 px-4 py-3 border-b border-border/20 last:border-0 cursor-default transition-colors ${
-              hoveredIdx === i ? 'bg-[#e8643a]/5' : 'hover:bg-white/[0.02]'
-            }`}
+            className={`fade-up ${visible ? 'visible' : ''} flex items-center gap-3 px-4 py-3 border-b border-border/20 last:border-0 transition-colors ${
+              project.url ? 'cursor-pointer' : 'cursor-default'
+            } ${hoveredIdx === i ? 'bg-[#e8643a]/5' : 'hover:bg-white/[0.02]'}`}
             style={{ transitionDelay: `${150 + i * 60}ms` }}
             onMouseEnter={() => setHoveredIdx(i)}
             onMouseLeave={() => setHoveredIdx(null)}
+            onClick={() => project.url && window.open(project.url, '_blank', 'noopener,noreferrer')}
             data-testid={`work-project-${project.id}`}
           >
             <span className="w-6 text-[11px] text-muted-foreground/40 shrink-0">{project.id}</span>
@@ -77,7 +79,7 @@ export function WorksSection({ autoVisible = false }: { autoVisible?: boolean })
       <div className={`fade-up ${visible ? 'visible' : ''} mt-2 text-[11px] text-muted-foreground/30 flex items-center gap-2`} style={{ transitionDelay: '600ms' }}>
         <span className="text-[#e8643a]/40">$</span>
         <span>ls -la works/ | grep LIVE</span>
-        <span className="text-green-500/60 ml-2">1 result</span>
+        <span className="text-green-500/60 ml-2">3 results</span>
       </div>
     </section>
   );
