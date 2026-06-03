@@ -20,9 +20,9 @@ const PROGRESS_STEPS = [
 ];
 
 const TEASER_STUDIES = [
-  { id: '01', codename: 'REDACTED_01', tags: ['Product', 'Strategy'], status: 'DRAFTING' },
-  { id: '02', codename: 'REDACTED_02', tags: ['UX Research', 'Mobile'], status: 'DRAFTING' },
-  { id: '03', codename: 'REDACTED_03', tags: ['Brand', 'Growth'], status: 'IN_PROGRESS' },
+  { id: '01', codename: 'THE BIRTH OF FLOWFORGE: WHY I BUILT AN AI TOOL TO SIMPLIFY HANDOFFS', tags: ['AI', 'Product', 'Design Tooling'], status: 'IN_PROGRESS', revealed: true },
+  { id: '02', codename: 'REDACTED_02', tags: ['UX Research', 'Mobile'], status: 'DRAFTING', revealed: false },
+  { id: '03', codename: 'REDACTED_03', tags: ['Brand', 'Growth'], status: 'DRAFTING', revealed: false },
 ];
 
 export default function CaseStudies() {
@@ -208,25 +208,38 @@ export default function CaseStudies() {
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-start gap-3 min-w-0">
-                      <span className="text-[11px] text-muted-foreground/30 shrink-0 mt-0.5">{study.id}</span>
+                      <span className={`text-[11px] shrink-0 mt-0.5 ${study.revealed ? 'text-[#e8643a]/50' : 'text-muted-foreground/30'}`}>{study.id}</span>
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2 mb-1.5">
-                          <span
-                            className={`text-[13px] font-bold tracking-widest transition-all duration-200 select-none ${
-                              hovered === i ? 'text-[#e8643a]/60 blur-[3px]' : 'text-foreground/20 blur-[5px]'
-                            }`}
-                          >
-                            {study.codename}
-                          </span>
-                          {hovered === i && (
-                            <span className="text-[10px] text-[#e8643a]/50 border border-[#e8643a]/20 px-1.5 py-0.5 rounded-sm animate-pulse">
-                              CLASSIFIED
+                        <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                          {study.revealed ? (
+                            <span
+                              className={`text-[13px] font-bold leading-snug transition-colors duration-200 ${
+                                hovered === i ? 'text-[#e8643a]' : 'text-foreground/90'
+                              }`}
+                              style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+                            >
+                              {study.codename}
                             </span>
+                          ) : (
+                            <>
+                              <span
+                                className={`text-[13px] font-bold tracking-widest transition-all duration-200 select-none ${
+                                  hovered === i ? 'text-[#e8643a]/60 blur-[3px]' : 'text-foreground/20 blur-[5px]'
+                                }`}
+                              >
+                                {study.codename}
+                              </span>
+                              {hovered === i && (
+                                <span className="text-[10px] text-[#e8643a]/50 border border-[#e8643a]/20 px-1.5 py-0.5 rounded-sm animate-pulse">
+                                  CLASSIFIED
+                                </span>
+                              )}
+                            </>
                           )}
                         </div>
                         <div className="flex items-center gap-1.5 flex-wrap">
                           {study.tags.map(tag => (
-                            <span key={tag} className="text-[10px] text-muted-foreground/40 border border-border/30 px-1.5 py-0.5 rounded-sm">
+                            <span key={tag} className={`text-[10px] border px-1.5 py-0.5 rounded-sm ${study.revealed ? 'text-foreground/50 border-border/50' : 'text-muted-foreground/40 border-border/30'}`}>
                               {tag}
                             </span>
                           ))}
