@@ -4,6 +4,7 @@ import { CommandPalette } from '@/components/CommandPalette';
 const NAV_ITEMS = [
   { path: '/', label: 'Main', comment: '// Current directory' },
   { path: '/works', label: 'Works', comment: '' },
+  { path: '/case-studies', label: 'Case Studies', comment: '' },
   { path: '/about', label: 'About', comment: '' },
   { path: '/contact', label: 'Contact', comment: '' },
 ];

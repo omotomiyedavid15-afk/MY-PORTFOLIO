@@ -3,8 +3,9 @@ import { useLocation } from 'wouter';
 
 const COMMANDS = [
   { slash: '/works', desc: 'View projects', shortcut: '↑ 1', path: '/works' },
-  { slash: '/about', desc: 'Background info', shortcut: '↑ 2', path: '/about' },
-  { slash: '/contact', desc: 'Get in touch', shortcut: '↑ 3', path: '/contact' },
+  { slash: '/case-studies', desc: 'Case studies', shortcut: '↑ 2', path: '/case-studies' },
+  { slash: '/about', desc: 'Background info', shortcut: '↑ 3', path: '/about' },
+  { slash: '/contact', desc: 'Get in touch', shortcut: '↑ 4', path: '/contact' },
   { slash: '/resume', desc: 'Download PDF', shortcut: '⌘ R', path: null },
 ];
 
